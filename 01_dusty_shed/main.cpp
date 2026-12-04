@@ -3,7 +3,7 @@
 
 int main() {
     try {
-        const std::string_view content = utils::get_file_input("input.txt");
+        const std::string_view content = utils::get_file_input("example.txt");
         std::cout << content << '\n';
     } catch (std::exception& ex) {
         std::cerr << ex.what() << '\n';
