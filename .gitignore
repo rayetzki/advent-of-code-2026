@@ -63,6 +63,7 @@ vcpkg_installed/
 
 # debug information files
 *.dwo
+main
 
 # test output & cache
 Testing/

@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cstdint>
 #include <iterator>
 #include <algorithm>
 #include <map>
@@ -24,9 +25,9 @@ static const std::map<char, Waypoints> waypoints{
     { 'v', Waypoints::VIOLET }
 };
 
-int calc_dist(const char a, const char b) {
-    int start = static_cast<int>(waypoints.at(a));
-    int end = static_cast<int>(waypoints.at(b));
+uint32_t calc_dist(const char a, const char b) {
+    uint32_t start = static_cast<uint32_t>(waypoints.at(a));
+    uint32_t end = static_cast<uint32_t>(waypoints.at(b));
 
     if (end > start) {
         return (end - start);
@@ -48,7 +49,7 @@ uint32_t part1(const std::string& content) {
 }
 
 uint32_t part2(const std::string& content) {
-    std::map<char, int> counts;
+    std::map<char, uint32_t> counts;
     for (char c : content) {
         ++counts[c];
     }
@@ -58,13 +59,13 @@ uint32_t part2(const std::string& content) {
 
     for (size_t step = 0; step < content.size(); ++step) {
         char best_char = '\0';
-        int max_dist = -1;
+        uint32_t max_dist = 0;
 
         for (const auto& [candidate, count] : counts) {
-            if (count <= 0) {
-                continue;
-            }
-            const int dist = calc_dist(current, candidate);
+            if (count <= 0) continue;
+    
+            const uint32_t dist = calc_dist(current, candidate);
+            
             if (dist > max_dist) {
                 max_dist = dist;
                 best_char = candidate;
