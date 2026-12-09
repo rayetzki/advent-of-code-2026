@@ -75,6 +75,8 @@ int main() {
         std::string raw = utils::get_file_input("input.txt");
 
         std::vector<std::string> grid;
+		grid.reserve(std::count(raw.begin(), raw.end(), '\n') + 1);
+
         std::istringstream stream{raw};
         std::string line;
 
