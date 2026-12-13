@@ -1,0 +1,17 @@
+{
+  "name": "advent-of-code-2026",
+  "version": "1.0.0",
+  "description": "Solutions for Advent of Code 2026 in C++ and Javascript",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rayetzki/advent-of-code-2026.git"
+  },
+  "keywords": ["aoc2026", "advent_of_code_2026"],
+  "author": "Illia Raietskyi",
+  "license": "ISC",
+  "type": "module",
+  "homepage": "https://github.com/rayetzki/advent-of-code-2026#readme",
+  "dependencies": {
+    "nerdamer": "^2.1.0"
+  }
+}

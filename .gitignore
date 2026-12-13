@@ -69,3 +69,4 @@ main
 Testing/
 .cache/
 .serena/
+node_modules/
