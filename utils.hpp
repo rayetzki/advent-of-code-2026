@@ -3,8 +3,11 @@
 #include <filesystem>
 #include <fstream>
 #include <sstream>
+#include <vector>
 #include <stdexcept>
+#include <utility>
 #include <string>
+#include <algorithm>
 #include <string_view>
 
 namespace fs = std::filesystem;
@@ -28,4 +31,39 @@ namespace utils {
     }
 
     #define get_file_input(filename) get_file_input((filename), __FILE__)
+
+    inline std::vector<std::string> split(
+        std::string_view raw,
+        char delimiter = '\n'
+    ) {
+        std::vector<std::string> rows;
+		rows.reserve(std::count(raw.begin(), raw.end(), delimiter) + 1);
+
+        std::istringstream stream{std::string(raw)};
+        std::string row;
+
+        while (std::getline(stream, row, delimiter)) {
+            if (delimiter == '\n' && !row.empty() && row.back() == '\r') {
+                row.pop_back();
+            }
+            if (!row.empty()) {
+                rows.push_back(row);
+            }
+        }
+
+        return rows;
+    }
+
+    inline std::pair<int, int> parse_coords(std::string_view input) {
+        std::istringstream iss{std::string(input)};
+        
+        int x = 0, y = 0;
+        char comma = '\0';
+
+        if (iss >> x >> comma >> y && comma == ',') {
+            return {x, y};
+        }
+
+        throw std::invalid_argument("Failed to parse coords: " + std::string(input));
+    }
 }
