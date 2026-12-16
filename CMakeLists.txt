@@ -11,8 +11,7 @@ FetchContent_MakeAvailable(fmt)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-set(AOC_DIR "11_sprawling_warehouse")
+set(AOC_DIR "$ENV{AOC_DIR}")
 
 add_executable(${PROJECT_NAME} ${AOC_DIR}/main.cpp)
 
