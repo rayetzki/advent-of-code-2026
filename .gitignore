@@ -37,11 +37,13 @@
 *.exe
 *.out
 *.app
+aoc_2026
 
 # Build directories
 [Bb]uild/
 [Bb]uild-*/
 cmake-build-*/
+_deps/
 
 # CMake generated files
 CMakeFiles/

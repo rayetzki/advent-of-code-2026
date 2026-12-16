@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <vector>
 #include <sstream>
+#include <fmt/format.h>
 
 #include "../utils.hpp"
 
@@ -76,14 +77,13 @@ std::int64_t part1(const std::vector<std::string>& rows) {
 	return acc;
 }
 
-
 int main() {
     try {
         const std::string raw = utils::get_file_input("input.txt");
         const std::vector<std::string> rows = utils::split(raw);
 
-        auto part1_res = part1(rows);
-        std::cout << "Part 1: " << part1_res << '\n';
+		auto part1_res = fmt::format("Part 1: {}", part1(rows));
+		std::cout << part1_res << '\n';
     } catch (std::exception& ex) {
         std::cerr << ex.what() << std::endl;
         std::cout << "Here" << std::endl;
