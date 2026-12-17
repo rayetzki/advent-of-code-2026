@@ -81,9 +81,8 @@ int main() {
     try {
         const std::string raw = utils::get_file_input("input.txt");
         const std::vector<std::string> rows = utils::split(raw);
-
-		auto part1_res = fmt::format("Part 1: {}", part1(rows));
-		std::cout << part1_res << '\n';
+	
+		fmt::println(fmt::format("Part 1: {}", part1(rows)));
     } catch (std::exception& ex) {
         std::cerr << ex.what() << std::endl;
         std::cout << "Here" << std::endl;

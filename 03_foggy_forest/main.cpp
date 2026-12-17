@@ -7,7 +7,7 @@
 
 #include "../utils.hpp"
 
-static const char BOX = '#';
+static constexpr char BOX = '#';
 
 uint32_t part1(const std::vector<std::string>& grid) {
 	uint32_t count = 0;
@@ -73,22 +73,8 @@ uint32_t part2(const std::vector<std::string>& grid) {
 int main() {    
     try {        
         std::string raw = utils::get_file_input("input.txt");
+        std::vector<std::string> grid = utils::split(raw);
 
-        std::vector<std::string> grid;
-		grid.reserve(std::count(raw.begin(), raw.end(), '\n') + 1);
-
-        std::istringstream stream{raw};
-        std::string line;
-
-        while (std::getline(stream, line)) {
-            if (!line.empty() && line.back() == '\r') {
-                line.pop_back();
-            }
-            if (!line.empty()) {
-                grid.push_back(line);
-            }
-        }
-            
         uint32_t part1_res = part1(grid);
 	 	uint32_t part2_res = part2(grid);
 		

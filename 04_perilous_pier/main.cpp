@@ -79,22 +79,8 @@ uint32_t part2(const std::string& line) {
 int main() {
     try {
         std::string raw = utils::get_file_input("input.txt");
-
-		std::vector<std::string> lines{};
-		lines.reserve(std::count(raw.begin(), raw.end(), '\n') + 1);
-
-		std::istringstream stream{raw};
-        std::string line;
-
-        while (std::getline(stream, line)) {
-            if (!line.empty() && line.back() == '\r') {
-                line.pop_back();
-            }
-            if (!line.empty()) {
-                lines.push_back(line);
-            }
-        }
-		
+		std::vector<std::string> lines = utils::split(raw);
+	
         const uint32_t part1_res = part1(lines);
 
 		raw.erase(

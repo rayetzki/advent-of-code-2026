@@ -51,8 +51,7 @@ function aStar(maze, start) {
 		
 				if (!gScores.has(neighbourKey) || newDist < gScores.get(neighbourKey)) {
 					gScores.set(neighbourKey, newDist);
-					const f = newDist + heuristic([newX, newY]);
-					queue.push([[newX, newY], newDist, f]);
+					queue.push([[newX, newY], newDist, newDist + heuristic([newX, newY])]);
 				}	
 			}
 		}
@@ -125,20 +124,8 @@ function findBroadcastSteps(maze) {
 
 	const costs = precomputeDistances();
 
-	function moveRobot([x, y], [dx, dy]) {
-		const newX = x + dx;
-		const newY = y + dy;
-		const cell = maze?.[newX]?.[newY];
-		
-		if (cell !== undefined && cell !== '#') {
-			return [newX, newY];
-		}
-		
-		return [x, y];
-	}
-
 	function heuristic(positions) {
-		return Math.max(...positions.map(pos => costs.get(pos.join()) || 0));
+		return Math.max(...positions.map(pos => costs.get(pos.join()) ?? 0));
 	}
 
 	const queue = [[starts, 0, heuristic(starts)]];
@@ -151,8 +138,7 @@ function findBroadcastSteps(maze) {
 		const [positions, steps] = queue.shift();
 		const stateKey = JSON.stringify(positions);
 
-		// Prune if we've found a better path to this state
-		if (steps > (bestDistance.get(stateKey) || Infinity)) {
+		if (steps > (bestDistance.get(stateKey) ?? Infinity)) {
 			continue;
 		}
 
@@ -163,13 +149,24 @@ function findBroadcastSteps(maze) {
 		const newSteps = steps + 1;
 
 		for (const dir of DIRS) {
-			const newPositions = positions.map(pos => moveRobot(pos, dir));
+			const [dx, dy] = dir;
+	
+			const newPositions = positions.map(([x, y]) => {
+				const [newX, newY] = [x + dx, y + dy];
+				const cell = maze?.[newX]?.[newY];
+				
+				if (cell !== undefined && cell !== '#') {
+					return [newX, newY];
+				} else {
+					return [x, y];	
+				}
+			});
+		
 			const newKey = JSON.stringify(newPositions);
 
-			if (newSteps < (bestDistance.get(newKey) || Infinity)) {
+			if (newSteps < (bestDistance.get(newKey) ?? Infinity)) {
 				bestDistance.set(newKey, newSteps);
-				const f = newSteps + heuristic(newPositions);
-				queue.push([newPositions, newSteps, f]);
+				queue.push([newPositions, newSteps, newSteps + heuristic(newPositions)]);
 			}
 		}
 	}
